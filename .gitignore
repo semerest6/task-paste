@@ -1,0 +1,6 @@
+tasks.json
+*.xlsx
+*.csv
+*.tsv
+.env
+node_modules/

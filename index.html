@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Task Paste · Проверка задач</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="parser.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4045bf"/><path d="M7 9h18M7 16h9M7 23h6M18 22l3 3 6-8" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Task Paste</strong>
+  <span class="local">Локальная обработка</span>
+</div></header>
+<main class="wrap">
+  <div class="bar heading"><div><h1>Проверка задач</h1>
+    <p>Подготовьте задачи к импорту в Битрикс24. Данные остаются в браузере.</p></div>
+    <button id="sample" class="outline">Загрузить пример</button>
+  </div>
+  <section class="import">
+    <div><label for="text">Данные из Excel или CSV</label>
+      <p>Задача, ID исполнителя и срок в формате ГГГГ-ММ-ДД. Срок можно оставить пустым.</p>
+    </div>
+    <textarea id="text" rows="5" spellcheck="false" placeholder="Вставьте сюда строки таблицы"></textarea>
+    <div class="bar actions"><div>
+      <button id="preview">Проверить строки</button>
+      <button id="load" class="quiet">Открыть файл</button>
+      <input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
+      <button id="clear" class="quiet">Очистить</button>
+    </div><span id="notice" role="status"></span></div>
+  </section>
+  <section id="result" hidden>
+    <div class="bar resultTitle"><h2>Предпросмотр <span id="count"></span></h2>
+      <button id="download" class="export">Скачать JSON</button>
+    </div>
+    <div class="bar tools"><div id="filters" aria-label="Фильтр строк"></div><small>Поля можно редактировать</small></div>
+    <div class="sheet"><table>
+      <thead><tr><th>№</th><th>Задача</th><th>ID</th><th>Срок</th><th>Проверка</th></tr></thead>
+      <tbody id="tasks"></tbody>
+    </table></div>
+    <p>В файл попадут только готовые строки. Отправка в CRM отключена.</p>
+  </section>
+</main></body></html>
